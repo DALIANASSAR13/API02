@@ -1,20 +1,26 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
-namespace CoursesAPI.Entities // تأكد إن الاسم ده مطابق لاسم البروجكت بتاعك
+namespace CoursesAPI.Entities
 {
     public class Course
     {
-        [Key]
         public int ID { get; set; }
 
         [Column(TypeName = "nvarchar(50)")]
-        public string? Crs_name { get; set; } // علامة ? معناها Allow Nulls
+        public string? Crs_name { get; set; }
 
         [Required]
         [Column(TypeName = "nvarchar(150)")]
-        public string crs_desc { get; set; } = string.Empty; // لا يقبل Null
+        public string crs_desc { get; set; }
 
-        public int? Duration { get; set; } // علامة ? معناها Allow Nulls
+        public int? Duration { get; set; }
+
+        [ForeignKey("department")]
+        public int? DeptId { get; set; }
+
+        // [JsonIgnore]
+        public Department? department { get; set; }
     }
 }
