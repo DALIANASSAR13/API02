@@ -1,0 +1,21 @@
+
+## 4. What is Record Data Type, and what is its relation to DTO Concept?
+
+A Record in C# is a data type used to store related information together. It is similar to a class, but it compares objects based on their values instead of their references.
+
+DTO (Data Transfer Object) is used to transfer data between different parts of an application.
+
+**Relation:** We can use Records to create DTOs because they provide a simple way to store and transfer data.
+
+## 5. Bonus: What is Tuple in C#, and what is its relation to Data Structure?
+
+A Tuple in C# is a way to store multiple values of different data types in one variable.
+
+**Example:**
+
+```csharp
+var student = ("Dalia", 21, 90);
+```
+
+**Relation:** A Tuple is a simple data structure that groups multiple values together without needing to create a separate class. It is also useful when we want a method to return more than one value.
+```
